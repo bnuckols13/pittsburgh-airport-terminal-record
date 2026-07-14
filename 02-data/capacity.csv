@@ -1,0 +1,4 @@
+metric,value_millions,source_id,note
+Designed capacity (low),13,story-published,"New terminal designed for 13-15M passengers/year"
+Designed capacity (high),15,story-published,"New terminal designed for 13-15M passengers/year"
+Current demand (2024),9.95,story-published,"Actual 2024 passengers"

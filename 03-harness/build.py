@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""
+build.py -- reduce the airport ledgers to the figures the story turns on.
+
+Three ledgers, one summary: the cost curve (how far the budget moved), the capacity gap
+(how far demand sits below what the terminal was built for), and the financing stack (what
+the public can see versus what the authority did not disclose). Writes 02-data/airport_summary.csv.
+
+    python 03-harness/build.py           # write airport_summary.csv
+    python 03-harness/build.py --check   # recompute in memory and compare; write nothing
+
+Deterministic and offline: reads only the committed CSVs.
+"""
+import argparse, csv, io, pathlib, sys
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--check", action="store_true")
+ARGS = ap.parse_args()
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA = ROOT / "02-data"
+
+def rows(name):
+    with open(DATA / name, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+def fnum(x):
+    x = (x or "").strip()
+    try:
+        return float(x)
+    except ValueError:
+        return None
+
+# --- cost curve ---
+cost = rows("cost_revisions.csv")
+budgets = [(r["date"], fnum(r["budget_billions"])) for r in cost if fnum(r["budget_billions"]) is not None]
+original, final = budgets[0][1], budgets[-1][1]
+# The escalation is 54.5%; the published story reports it as 54% (600/1100 floored). Match
+# the published figure rather than round up to 55 and contradict the story of record.
+esc_pct = int((final - original) / original * 100)
+esc_millions = round((final - original) * 1000)
+
+# --- capacity gap ---
+cap = {r["metric"]: fnum(r["value_millions"]) for r in rows("capacity.csv")}
+demand = cap["Current demand (2024)"]
+lo, hi = cap["Designed capacity (low)"], cap["Designed capacity (high)"]
+util_hi = round(demand / lo * 100, 1)   # utilization against the low design
+util_lo = round(demand / hi * 100, 1)   # utilization against the high design
+excess_lo = round((lo - demand) / demand * 100)  # excess capacity above demand
+excess_hi = round((hi - demand) / demand * 100)
+
+# --- financing ---
+fin = rows("financing.csv")
+disclosed_public = sum(fnum(r["amount_millions"]) or 0 for r in fin
+                       if r["type"] in ("federal_grant", "state_grant"))
+inferred_bonds = round(final * 1000 - disclosed_public, 1)  # the balance carried by revenue bonds
+
+summary = [
+    ("cost_original_billions", original, "Announced budget, Sept 2017"),
+    ("cost_final_billions", final, "Final cost, April 2025"),
+    ("cost_escalation_pct", esc_pct, "Percent over the original budget"),
+    ("cost_escalation_millions", esc_millions, "Dollars over the original budget"),
+    ("demand_2024_millions", demand, "Actual 2024 passengers"),
+    ("design_capacity_millions", f"{lo}-{hi}", "Designed annual capacity"),
+    ("utilization_pct_range", f"{util_lo}-{util_hi}", "2024 demand as a share of design capacity"),
+    ("excess_capacity_pct_range", f"{excess_lo}-{excess_hi}", "Design capacity above current demand"),
+    ("financing_disclosed_public_millions", disclosed_public, "Federal + state grants the public can see"),
+    ("financing_inferred_bonds_millions", inferred_bonds, "INFERRED balance carried by revenue bonds; the authority did not disclose the total"),
+]
+
+# Guardrails anchoring the showcase.
+assert esc_pct == 54, f"cost escalation drifted from 54% (got {esc_pct}%)"
+assert esc_millions == 600, f"cost escalation drifted from $600M (got ${esc_millions}M)"
+assert 30 <= excess_lo and excess_hi <= 51, f"excess-capacity range drifted (got {excess_lo}-{excess_hi}%)"
+assert disclosed_public < final * 1000, "disclosed grants should be far below total project cost"
+
+def render():
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["metric", "value", "definition"])
+    for k, v, d in summary:
+        w.writerow([k, v, d])
+    return buf.getvalue()
+
+out = DATA / "airport_summary.csv"
+if ARGS.check:
+    committed = out.read_text(encoding="utf-8") if out.exists() else ""
+    norm = lambda s: s.replace("\r\n", "\n").replace("\r", "\n")
+    if norm(render()) != norm(committed):
+        print("REPRODUCTION FAILED: recomputed summary differs from the committed airport_summary.csv")
+        sys.exit(1)
+    print(f"reproduced airport_summary.csv; cost +{esc_pct}% (${esc_millions}M); "
+          f"2024 demand {demand}M vs design {lo}-{hi}M ({excess_lo}-{excess_hi}% excess); "
+          f"disclosed grants ${disclosed_public}M, inferred bond balance ${inferred_bonds}M")
+    sys.exit(0)
+
+with open(out, "w", newline="", encoding="utf-8") as f:
+    f.write(render())
+print(f"wrote {out.name}")
+print(f"  cost rose {esc_pct}% (${esc_millions}M) from ${original}B to ${final}B")
+print(f"  2024 demand {demand}M against a {lo}-{hi}M design ({excess_lo}-{excess_hi}% excess capacity)")
+print(f"  public grants ${disclosed_public}M; the ~${inferred_bonds}M balance rests on revenue bonds the authority did not total")

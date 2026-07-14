@@ -1,0 +1,10 @@
+claim,value,unit,status,source_id,note
+Total jobs,14300,jobs,authority_claim,story-published,"7,800 direct + 6,500 indirect; a construction-and-modeled figure"
+Direct jobs,7800,jobs,authority_claim,story-published,""
+Indirect jobs,6500,jobs,authority_claim,story-published,""
+Economic impact,2.5,billions,authority_claim,story-published,"Modeled; not independently verified"
+Labor income,1.0,billions,authority_claim,story-published,""
+Local sourcing,90,percent,authority_claim,story-published,"Of labor and materials"
+Local art,80,percent,authority_claim,story-published,"Of art installations from local artists"
+Annual operating savings,23,millions,authority_claim,story-published,"Projected"
+Permanent-jobs conversion,,jobs,undisclosed,story-published,"How many of the 14,300 construction jobs become permanent was not disclosed"

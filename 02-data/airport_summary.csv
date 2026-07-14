@@ -1,0 +1,11 @@
+metric,value,definition
+cost_original_billions,1.1,"Announced budget, Sept 2017"
+cost_final_billions,1.7,"Final cost, April 2025"
+cost_escalation_pct,54,Percent over the original budget
+cost_escalation_millions,600,Dollars over the original budget
+demand_2024_millions,9.95,Actual 2024 passengers
+design_capacity_millions,13.0-15.0,Designed annual capacity
+utilization_pct_range,66.3-76.5,2024 demand as a share of design capacity
+excess_capacity_pct_range,31-51,Design capacity above current demand
+financing_disclosed_public_millions,209.7,Federal + state grants the public can see
+financing_inferred_bonds_millions,1490.3,INFERRED balance carried by revenue bonds; the authority did not disclose the total

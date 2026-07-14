@@ -1,0 +1,5 @@
+date,label,budget_billions,delta_pct_from_prior,delta_millions_from_prior,source_id,note
+2017-09,Announced,1.10,,,story-published,"Original budget when the terminal modernization was announced"
+2021-02,First revision,1.39,27,290,story-published,"Up 27% from the original"
+2023-10,Second revision,1.57,13,180,story-published,"Up another 13%"
+2025-04,Final cost,1.70,8,130,story-published,"Up another 8%. Ribbon-cutting headline figure rounded to $1.75B"

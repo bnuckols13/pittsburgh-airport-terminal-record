@@ -1,0 +1,6 @@
+source,amount_millions,type,disclosed,source_id,note
+Federal (Infrastructure Investment and Jobs Act),129.7,federal_grant,yes,story-published,"Airport terminals program; $10.5M tranche corroborated via Deluzio release"
+State of Pennsylvania,80,state_grant,yes,story-published,"State investment in the airport region"
+Airport revenue bonds,,revenue_bond,no,story-published,"Total bonds issued NOT disclosed; backed by airport revenues (landing fees, concessions, parking), not local taxes"
+Annual debt service,,debt_service,no,story-published,"NOT disclosed by the authority"
+2019 baseline (pre-project),-70.9,baseline,yes,acaa-cafr-2019,"By 2019 the Authority had defeased ~$70.9M and carried little long-term airport revenue debt; the terminal's bonds were issued afterward"

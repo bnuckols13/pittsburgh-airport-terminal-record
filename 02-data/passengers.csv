@@ -1,0 +1,6 @@
+year,passengers_millions,event,source_id
+1999,20.0,"Peak hub era (~20M, late 1990s), US Airways hub",story-published
+2002,15.1,"Still a major hub",story-published
+2004,,"US Airways de-hubbing (December 2004)",story-published
+2013,7.8,"Post-de-hubbing low",story-published
+2024,9.95,"Current demand",story-published
