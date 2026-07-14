@@ -28,6 +28,24 @@
       "supports": "Authority-level outstanding revenue bonds and annual debt service (audited). Scope note: covers all ACAA airport revenue debt, not the terminal project alone"
     },
     {
+      "id": "acaa-acfr-2024",
+      "title": "Allegheny County Airport Authority — Annual Comprehensive Financial Report, year ended Dec. 31, 2024",
+      "publisher": "Allegheny County Airport Authority (audited)",
+      "url": "https://flypittsburgh.com/wp-content/themes/Divi-ACAA/reports-financials/annual-comprehensive-financial-reports/Allegheny_County_Airport_Authority-2024_ACFR.pdf",
+      "path": "raw/acaa-acfr-2024.pdf",
+      "type": "pdf",
+      "supports": "Current (post-terminal-bond) outstanding revenue debt and annual debt service, audited. Authority-level scope (PIT + AGC)"
+    },
+    {
+      "id": "acaa-economic-impact-study",
+      "title": "Pittsburgh International Airport Economic Impact Study — Core Report",
+      "publisher": "Allegheny County Airport Authority (commissioned)",
+      "url": "https://flypittsburgh.com/wp-content/themes/Divi-ACAA/reports-financials/economic-impact/Economic-Impact-Study-Core-Report_Final.pdf",
+      "path": "raw/acaa-economic-impact-study.pdf",
+      "type": "pdf",
+      "supports": "The commissioned study behind the authority's jobs and economic-impact claims"
+    },
+    {
       "id": "acaa-reports-index",
       "title": "Reports & Financials",
       "publisher": "Allegheny County Airport Authority",

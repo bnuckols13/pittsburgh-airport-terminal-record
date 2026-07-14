@@ -7,5 +7,8 @@ demand_2024_millions,9.95,Actual 2024 passengers
 design_capacity_millions,13.0-15.0,Designed annual capacity
 utilization_pct_range,66.3-76.5,2024 demand as a share of design capacity
 excess_capacity_pct_range,31-51,Design capacity above current demand
-financing_disclosed_public_millions,209.7,Federal + state grants the public can see
-financing_inferred_bonds_millions,1490.3,INFERRED balance carried by revenue bonds; the authority did not disclose the total
+financing_grants_millions,209.7,Federal + state grants (the disclosed public money)
+modernization_bonds_outstanding_millions,1247.7,"Series 2021 + 2023 revenue bonds, per the 2024 ACFR (the total the authority did not give at the ribbon-cutting)"
+all_terminal_bonds_incl_2025_millions,1658.2,Including the ~$410.5M issued April 2025
+debt_service_to_maturity_millions,2505.21,Total principal + interest on the 2021 + 2023 bonds through 2056
+annual_debt_service_near_term_millions,77-81,Roughly this per year in 2026-2029

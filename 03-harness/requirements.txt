@@ -1,0 +1,4 @@
+# Re-hashing sources and reproducing the figures needs only the Python standard library.
+# These add the two optional steps:
+pypdf>=4.0        # reading the archived CAFR PDFs (records reconstruction)
+openpyxl>=3.1     # building the .xlsx workbook (make_workbook.py)

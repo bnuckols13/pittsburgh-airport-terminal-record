@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources — Pittsburgh Airport Terminal Record</title>
+<style>
+  :root{--page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--ring:rgba(11,11,11,.12);--blue:#2a78d6;--aqua:#1baf7a;--red:#c0392b;--max:46rem}
+  @media (prefers-color-scheme: dark){:root{--page:#0d0d0d;--surface:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--muted:#8d8b84;--ring:rgba(255,255,255,.14);--blue:#5598e7;--aqua:#199e70;--red:#e66767}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+  .wrap{max-width:var(--max);margin:0 auto;padding:2.5rem 1.25rem 4rem}
+  .kicker{color:var(--muted);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 .5rem}
+  h1{font-size:1.6rem;margin:0 0 .4rem;letter-spacing:-.01em}
+  .lede{color:var(--ink2);margin:0 0 1.8rem}
+  h2{font-size:1.05rem;margin:1.8rem 0 .5rem}
+  .row{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:.75rem .95rem;margin:.5rem 0}
+  .row .n{font-weight:650}
+  .row .r{color:var(--ink2);font-size:.9rem}
+  .row .t{color:var(--muted);font-size:.8rem;margin-top:.15rem}
+  .flag{border-left:3px solid var(--red);padding-left:.8rem;color:var(--ink2)}
+  .doc{font-size:.9rem;color:var(--ink2);margin:.3rem 0}
+  code{font-size:.85em}
+  a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">Pittsburgh Airport Terminal Record &middot; Sources</p>
+  <h1>Who is on the record, and who is not</h1>
+  <p class="lede">The ribbon-cutting drew officials from the county to the U.S. Senate. The one voice missing from the accountability questions was the airport's own.</p>
+
+  <h2>On the record at the event</h2>
+  <div class="row"><span class="n">Christina Cassotis</span> <span class="r">&mdash; CEO, Allegheny County Airport Authority</span><div class="t">Presented the project, the jobs figure, and the economic-impact claim</div></div>
+  <div class="row"><span class="n">Sara Innamorato</span> <span class="r">&mdash; Allegheny County Executive</span></div>
+  <div class="row"><span class="n">Chris Deluzio</span> <span class="r">&mdash; U.S. Representative (D-17), House aviation subcommittee</span><div class="t">Announced federal funding tranches for the terminal (Deluzio release, archived)</div></div>
+  <div class="row"><span class="n">Josh Shapiro &middot; Austin Davis &middot; Mike Carroll</span> <span class="r">&mdash; Governor, Lt. Governor, PennDOT Secretary</span></div>
+  <div class="row"><span class="n">Dave McCormick &middot; Summer Lee &middot; Mike Kelly</span> <span class="r">&mdash; U.S. Senator and Representatives</span></div>
+  <div class="row"><span class="n">Devlin Robinson &middot; Valerie Gaydos &middot; Pat Catena &middot; Rich Fitzgerald</span> <span class="r">&mdash; state and county officials</span></div>
+
+  <h2>The right-of-reply that went unanswered</h2>
+  <div class="row flag"><span class="n">Bob Kerlik</span> <span class="r">&mdash; Airport Authority spokesman</span><div class="t">Did not respond by deadline to questions on total bonds, annual debt service, and permanent-job conversion. The figures he did not provide were later reconstructed from the Authority's own audited 2024 financial report (see <a href="../FACT-CHECK.md">FACT-CHECK.md</a>).</div></div>
+
+  <h2>Documentary record (archived and hashed)</h2>
+  <p class="doc">Every source below is captured in <code>01-sources-archive/raw/</code> with a SHA-256 sidecar and listed in <code>MANIFEST.md</code>.</p>
+  <div class="row"><span class="n">Allegheny County Airport Authority — 2024 Annual Comprehensive Financial Report</span><div class="t">Audited. The bond series, par amounts, and the debt-service schedule to 2056</div></div>
+  <div class="row"><span class="n">Allegheny County Airport Authority — 2019 Comprehensive Annual Financial Report</span><div class="t">Audited. The near-debt-free baseline before the terminal program</div></div>
+  <div class="row"><span class="n">FAA — Airport Terminals Program (IIJA)</span> <span class="r">&middot;</span> <span class="n">Deluzio grant release</span><div class="t">The federal funding thread</div></div>
+  <div class="row"><span class="n">ACAA Economic Impact Study</span><div class="t">The commissioned source of the 14,300-jobs and $2.5B claims</div></div>
+  <div class="row"><span class="n">Center for American Progress — PIT Terminal Modernization</span><div class="t">An independent description of the project scope and financing</div></div>
+
+  <p class="doc" style="margin-top:1.6rem">Sources index with URLs: <a href="../01-sources-archive/sources.json">sources.json</a> &middot; hashes: <a href="../01-sources-archive/MANIFEST.md">MANIFEST.md</a></p>
+</div>
+</body>
+</html>

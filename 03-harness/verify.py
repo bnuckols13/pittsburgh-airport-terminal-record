@@ -23,7 +23,7 @@ ARCH = ROOT / "01-sources-archive"
 DATA = ROOT / "02-data"
 
 DATA_FILES = ("cost_revisions.csv", "passengers.csv", "capacity.csv",
-              "financing.csv", "impact_claims.csv")
+              "financing.csv", "debt_service.csv", "impact_claims.csv")
 
 def sha256(p):
     h = hashlib.sha256()

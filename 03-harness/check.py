@@ -5,7 +5,7 @@ check.py -- the one command a reader runs. No network, no keys.
     python 03-harness/check.py
 
 Runs verify.py (re-hash every source; confirm every claim resolves to an archived source)
-then build.py --check (recompute the affordable-units tally and confirm it reproduces).
+then build.py --check (recompute the cost, capacity, and debt figures and confirm they reproduce).
 
 Exit 0 = trustworthy: hashes match, claims resolve, the numbers reproduce.
 Exit 1 = something did not check out; the detail is printed above the verdict.
@@ -33,8 +33,8 @@ def main():
     ok = (v_rc == 0 and b_rc == 0)
     print("\n" + "=" * 62)
     if ok:
-        print("TRUSTED. Every source hashes clean, every claim resolves to an archived")
-        print("source, and the affordable-units tally reproduces from the ledger.")
+        print("TRUSTED. Every source hashes clean, every figure resolves to an archived")
+        print("source, and the cost, capacity, and debt figures reproduce from the ledgers.")
     else:
         print("NOT CLEAN. A check above failed. Read it before relying on the numbers.")
     print("=" * 62)

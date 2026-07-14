@@ -54,11 +54,18 @@ util_lo = round(demand / hi * 100, 1)   # utilization against the high design
 excess_lo = round((lo - demand) / demand * 100)  # excess capacity above demand
 excess_hi = round((hi - demand) / demand * 100)
 
-# --- financing ---
+# --- financing (reconstructed from the audited 2024 ACFR) ---
 fin = rows("financing.csv")
-disclosed_public = sum(fnum(r["amount_millions"]) or 0 for r in fin
-                       if r["type"] in ("federal_grant", "state_grant"))
-inferred_bonds = round(final * 1000 - disclosed_public, 1)  # the balance carried by revenue bonds
+grants = sum(fnum(r["amount_millions"]) or 0 for r in fin if r["type"] in ("federal_grant", "state_grant"))
+# The Modernization Program bond stack outstanding at year-end 2024 (Series 2021 + 2023).
+mod_bonds = round(sum(fnum(r["amount_millions"]) or 0 for r in fin
+                      if r["type"] == "revenue_bond" and ("2021" in r["source"] or "2023" in r["source"])), 2)
+# Including the ~$410.5M issued April 2025.
+all_bonds = round(sum(fnum(r["amount_millions"]) or 0 for r in fin if r["type"] == "revenue_bond"), 2)
+ds = rows("debt_service.csv")
+ds_total = next(fnum(r["total_debt_service_millions"]) for r in ds if r["period"] == "Total")
+near = [fnum(r["total_debt_service_millions"]) for r in ds if r["period"] in ("2026", "2027", "2028", "2029")]
+ds_near = f"{round(min(near))}-{round(max(near))}"
 
 summary = [
     ("cost_original_billions", original, "Announced budget, Sept 2017"),
@@ -69,15 +76,19 @@ summary = [
     ("design_capacity_millions", f"{lo}-{hi}", "Designed annual capacity"),
     ("utilization_pct_range", f"{util_lo}-{util_hi}", "2024 demand as a share of design capacity"),
     ("excess_capacity_pct_range", f"{excess_lo}-{excess_hi}", "Design capacity above current demand"),
-    ("financing_disclosed_public_millions", disclosed_public, "Federal + state grants the public can see"),
-    ("financing_inferred_bonds_millions", inferred_bonds, "INFERRED balance carried by revenue bonds; the authority did not disclose the total"),
+    ("financing_grants_millions", grants, "Federal + state grants (the disclosed public money)"),
+    ("modernization_bonds_outstanding_millions", mod_bonds, "Series 2021 + 2023 revenue bonds, per the 2024 ACFR (the total the authority did not give at the ribbon-cutting)"),
+    ("all_terminal_bonds_incl_2025_millions", all_bonds, "Including the ~$410.5M issued April 2025"),
+    ("debt_service_to_maturity_millions", ds_total, "Total principal + interest on the 2021 + 2023 bonds through 2056"),
+    ("annual_debt_service_near_term_millions", ds_near, "Roughly this per year in 2026-2029"),
 ]
 
 # Guardrails anchoring the showcase.
 assert esc_pct == 54, f"cost escalation drifted from 54% (got {esc_pct}%)"
 assert esc_millions == 600, f"cost escalation drifted from $600M (got ${esc_millions}M)"
 assert 30 <= excess_lo and excess_hi <= 51, f"excess-capacity range drifted (got {excess_lo}-{excess_hi}%)"
-assert disclosed_public < final * 1000, "disclosed grants should be far below total project cost"
+assert 1240 <= mod_bonds <= 1255, f"Modernization bond total drifted from ~$1,247.7M (got ${mod_bonds}M)"
+assert 2500 <= ds_total <= 2510, f"debt service to maturity drifted from ~$2,505M (got ${ds_total}M)"
 
 def render():
     buf = io.StringIO()
@@ -96,7 +107,7 @@ if ARGS.check:
         sys.exit(1)
     print(f"reproduced airport_summary.csv; cost +{esc_pct}% (${esc_millions}M); "
           f"2024 demand {demand}M vs design {lo}-{hi}M ({excess_lo}-{excess_hi}% excess); "
-          f"disclosed grants ${disclosed_public}M, inferred bond balance ${inferred_bonds}M")
+          f"Modernization bonds ${mod_bonds}M, debt service to maturity ${ds_total}M")
     sys.exit(0)
 
 with open(out, "w", newline="", encoding="utf-8") as f:
@@ -104,4 +115,5 @@ with open(out, "w", newline="", encoding="utf-8") as f:
 print(f"wrote {out.name}")
 print(f"  cost rose {esc_pct}% (${esc_millions}M) from ${original}B to ${final}B")
 print(f"  2024 demand {demand}M against a {lo}-{hi}M design ({excess_lo}-{excess_hi}% excess capacity)")
-print(f"  public grants ${disclosed_public}M; the ~${inferred_bonds}M balance rests on revenue bonds the authority did not total")
+print(f"  public grants ${grants}M; Modernization Program bonds ${mod_bonds}M (Series 2021+2023, per the 2024 ACFR)")
+print(f"  debt service to maturity ${ds_total}M through 2056; roughly ${ds_near}M/year near-term")

@@ -5,7 +5,9 @@ Do not hand-edit. Re-run `verify.py` to confirm these hashes against the files o
 
 | id | path | bytes | sha256 |
 | --- | --- | --- | --- |
+| `acaa-acfr-2024` | `raw/acaa-acfr-2024.pdf` | 17,076,418 | `89eee05fa77406e0016e38c6b2022050a9809fd18b25ffadd4b9359ca6443c59` |
 | `acaa-cafr-2019` | `raw/acaa-cafr-2019.pdf` | 3,026,067 | `d5db8f8d289dbd97b2f6cff86287ef97bbfc4fbbe5621131391b532184bf9b26` |
+| `acaa-economic-impact-study` | `raw/acaa-economic-impact-study.pdf` | 4,079,852 | `b33c45b320d648f25da64d697182cd4b0fb48f1c9b540832768bf1841d664fee` |
 | `acaa-reports-index` | `raw/acaa-reports-index.html` | 732,514 | `db30e3da7a46cacfea4468786c95532b60ca6f197756ad125ba664ed56e7edce` |
 | `cap-pit-terminal` | `raw/cap-pit-terminal.html` | 201,234 | `14a2ab7a6319f9158a0df08409fb67a632531d97e65edb5d1c8f5398775a53f1` |
 | `deluzio-grant-2024` | `raw/deluzio-grant-2024.html` | 58,196 | `e4fa956720e236495dd291c71b68f28682aeb779c2349f3ad82da4c2a1f649cb` |

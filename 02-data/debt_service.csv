@@ -1,0 +1,13 @@
+period,bond_principal_millions,bond_interest_millions,total_debt_service_millions,source_id,note
+2025,0.00,64.60,65.18,acaa-acfr-2024,"First year, interest-heavy (includes small BIOS-loan principal/interest)"
+2026,15.84,60.54,77.19,acaa-acfr-2024,""
+2027,20.44,59.74,80.99,acaa-acfr-2024,""
+2028,21.47,58.72,81.04,acaa-acfr-2024,""
+2029,22.55,57.65,81.04,acaa-acfr-2024,""
+2030-2034,130.87,274.10,409.58,acaa-acfr-2024,"five-year bucket"
+2035-2039,166.53,239.01,408.04,acaa-acfr-2024,"five-year bucket"
+2040-2044,208.10,197.84,406.31,acaa-acfr-2024,"five-year bucket"
+2045-2049,261.37,146.30,407.67,acaa-acfr-2024,"five-year bucket"
+2050-2054,305.87,74.76,380.62,acaa-acfr-2024,"five-year bucket"
+2055-2056,94.67,12.88,107.55,acaa-acfr-2024,""
+Total,1247.70,1246.13,2505.21,acaa-acfr-2024,"Series 2021 + 2023 bonds, principal + interest to maturity (2056)"

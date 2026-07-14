@@ -19,9 +19,16 @@ The escalation is 54.5%; the story reports 54% and this package matches the publ
 
 ## The three vacuums the story names
 
-**1. The financing the authority did not total.** The story reports $129.7M federal (Infrastructure Investment and Jobs Act) and $80M state, with the balance carried by airport revenue bonds whose total and annual debt service the authority did not disclose. Public grants sum to $209.7M; the inferred bond-backed balance is ~$1,490M (`financing.csv`, computed by `build.py` and labeled inferred, since it is a residual, not a disclosed figure).
+**1. The financing the authority did not total — reconstructed.** At the ribbon-cutting the Authority disclosed $129.7M federal (Infrastructure Investment and Jobs Act) and $80M state, and did not give the bond total or the annual debt service. The audited **2024 Annual Comprehensive Financial Report** ([`acaa-acfr-2024`](01-sources-archive/raw/)) supplies both. The Terminal Modernization Program was financed with:
 
-The archived 2019 Comprehensive Annual Financial Report ([`acaa-cafr-2019`](01-sources-archive/raw/)) establishes the baseline: by 2019 the Authority had defeased roughly $70.9M and carried little long-term airport revenue debt. The terminal's bonds were issued afterward. **Scope caveat, held throughout:** the CAFR reports debt at the Authority level (all airport revenue debt for PIT and AGC), not the terminal project alone, and the current total requires a post-2021 CAFR. The retrieval path is archived ([`acaa-reports-index`](01-sources-archive/raw/)); the exact current figure is tagged `[UNVERIFIED]` until that document is captured, rather than asserted from the residual.
+| Bond series | Par amount | Issued |
+| --- | --- | --- |
+| Series 2021 (2021A $719.85M + 2021B $112.82M) | $832.67M | Aug 26, 2021 |
+| Series 2023 (2023A $346.96M + 2023B + 2023C) | ~$415.03M | Oct 12, 2023 |
+| **Outstanding at year-end 2024** | **$1,247.70M** | |
+| Senior-lien bonds (subsequent event) | ~$410.50M | Apr 2025 |
+
+Annual debt service on the 2021 and 2023 bonds runs roughly **$77-81M a year** in 2026-2029 and totals **$2.505 billion** in principal and interest through maturity in 2056 (`debt_service.csv`, from the ACFR's debt-service schedule). The Authority must hold a 1.25x debt-service coverage ratio under its Master Trust Indenture. The 2019 CAFR ([`acaa-cafr-2019`](01-sources-archive/raw/)) sets the before-picture: the Authority had defeased ~$70.9M and carried little long-term airport revenue debt, so this stack is the terminal program's. **Scope note:** the debt-service schedule combines the 2021 and 2023 series; figures are Authority-reported (PIT + AGC), and the ~$410.5M April 2025 issuance postdates the audited period.
 
 **2. The capacity-demand gap, unexplained.** A terminal designed for 13-15M passengers opened while 2024 demand sat at 9.95M. Airport officials did not explain the gap. The history behind it is in `passengers.csv`: a ~20M hub-era peak in the late 1990s, 15.1M in 2002, the US Airways de-hubbing in December 2004, a 7.8M low in 2013, and 9.95M in 2024.
 
@@ -37,6 +44,6 @@ Re-hashes every archived source, confirms every cited figure resolves to one of 
 
 ## Open records gaps (documented, not smoothed over)
 
-- **Current total bonds + annual debt service** for the terminal program: not in the archived record. Retrieval path: the latest ACAA Comprehensive Annual Financial Report (via the archived reports index) and MSRB EMMA continuing disclosures under the Authority's CUSIP-6. Until captured, the current figure stays `[UNVERIFIED]`.
-- **Terminal-only debt share** vs Authority-wide revenue debt: the CAFR does not break the project out; any terminal-specific debt figure must state that scope limit.
-- **Permanent-jobs conversion**: not disclosed by the Authority; a records request or follow-up is the path.
+- **Permanent-jobs conversion**: how many of the 14,300 construction jobs become permanent is not disclosed by the Authority; a records request or follow-up is the path.
+- **The ~$410.5M April 2025 issuance** postdates the audited 2024 ACFR (recorded there as a subsequent event); its final terms confirm against the 2025 ACFR ([`acaa-reports-index`](01-sources-archive/raw/) links it) or MSRB EMMA when a cross-check is wanted.
+- **Independent verification of the 14,300-jobs / $2.5B figures**: these are the Authority's commissioned economic-impact study ([`acaa-economic-impact-study`](01-sources-archive/raw/), archived), not an independent estimate; they remain labeled as the Authority's claims.

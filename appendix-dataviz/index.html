@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix: the $1.75 billion terminal, by the numbers</title>
+<style>
+  :root{
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --base:#c3c2b7; --ring:rgba(11,11,11,.10);
+    --blue:#2a78d6; --blue-2:#86b6ef; --aqua:#1baf7a; --red:#e34948; --violet:#4a3aa7; --yellow:#eda100;
+    --max:52rem;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink2:#c3c2b7; --muted:#898781;
+      --grid:#2c2c2a; --base:#383835; --ring:rgba(255,255,255,.10);
+      --blue:#3987e5; --blue-2:#5598e7; --aqua:#199e70; --red:#e66767; --violet:#9085e9; --yellow:#c98500;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--max);margin:0 auto;padding:2.5rem 1.25rem 4rem}
+  .kicker{margin:0 0 .4rem;color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+  h1{font-size:1.7rem;line-height:1.2;margin:0 0 .5rem;letter-spacing:-.01em}
+  .lede{color:var(--ink2);font-size:1.05rem;margin:.25rem 0 0}
+  .fig{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:1.25rem;margin:1.6rem 0}
+  .fig h2{font-size:1.02rem;margin:0 0 .15rem;letter-spacing:-.01em}
+  .fig .sub{color:var(--ink2);font-size:.9rem;margin:0 0 .9rem}
+  .src{color:var(--muted);font-size:.76rem;margin:.7rem 0 0}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .tile-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.7rem}
+  .tile{background:var(--page);border:1px solid var(--ring);border-radius:10px;padding:.8rem .9rem}
+  .tile .n{font-size:1.5rem;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .tile .l{color:var(--ink2);font-size:.82rem;margin-top:.15rem}
+  .legend{display:flex;flex-wrap:wrap;gap:.9rem;margin:.2rem 0 .9rem;font-size:.82rem;color:var(--ink2)}
+  .legend span{display:inline-flex;align-items:center;gap:.4rem}
+  .sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+  .vac{background:var(--page);border:1px dashed var(--base);border-radius:10px;padding:.9rem;margin-top:.9rem;font-size:.9rem;color:var(--ink2)}
+  code{font-size:.85em}
+  a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="kicker">Appendix &middot; Data visualization</p>
+<h1>The $1.75 billion terminal, by the numbers</h1>
+<p class="lede">A budget that rose 54 percent, a terminal built for a level of traffic Pittsburgh has not seen since the US Airways hub, and a bond stack the Airport Authority did not total on the day it cut the ribbon. Every figure traces to an archived, hashed source; run <code>python 03-harness/check.py</code> to confirm.</p>
+
+<!-- headline tiles -->
+<section class="fig">
+  <div class="tile-row">
+    <div class="tile"><div class="n">+54%</div><div class="l">over the original budget (~$600M)</div></div>
+    <div class="tile"><div class="n">9.95M</div><div class="l">2024 passengers, vs a 13-15M design</div></div>
+    <div class="tile"><div class="n">$1.25B</div><div class="l">Modernization Program bonds outstanding (2024)</div></div>
+    <div class="tile"><div class="n">$2.5B</div><div class="l">debt service to maturity, through 2056</div></div>
+  </div>
+</section>
+
+<!-- 1. cost escalation -->
+<section class="fig">
+  <h2>The budget, four revisions</h2>
+  <p class="sub">$1.1B announced in 2017; $1.7B final in 2025. The authority attributed the increase to "inflation and additional improvements."</p>
+  <svg viewBox="0 0 640 240" role="img" aria-label="Cost rose from 1.1 billion in 2017 to 1.7 billion in 2025">
+    <!-- y: $0.9B..$1.8B mapped 210..30; x: 4 steps -->
+    <g stroke="var(--grid)" stroke-width="1">
+      <line x1="70" y1="30" x2="620" y2="30"/><line x1="70" y1="90" x2="620" y2="90"/><line x1="70" y1="150" x2="620" y2="150"/><line x1="70" y1="210" x2="620" y2="210"/>
+    </g>
+    <g fill="var(--muted)" font-size="11" text-anchor="end">
+      <text x="62" y="34">$1.8B</text><text x="62" y="94">$1.5B</text><text x="62" y="154">$1.2B</text><text x="62" y="214">$0.9B</text>
+    </g>
+    <!-- points: 2017 1.10 -> y=210-(1.10-0.9)/0.9*180=170; 2021 1.39 -> 112; 2023 1.57 -> 76; 2025 1.70 -> 50 -->
+    <!-- x: 2017 x=120, 2021 x=280, 2023 x=440, 2025 x=590 -->
+    <polyline points="120,170 280,112 440,76 590,50" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
+    <g fill="var(--blue)"><circle cx="120" cy="170" r="5"/><circle cx="280" cy="112" r="5"/><circle cx="440" cy="76" r="5"/><circle cx="590" cy="50" r="5"/></g>
+    <g font-size="12.5" font-weight="650" fill="var(--ink)" text-anchor="middle">
+      <text x="120" y="190">$1.1B</text><text x="280" y="132">$1.39B</text><text x="440" y="96">$1.57B</text><text x="590" y="42">$1.7B</text>
+    </g>
+    <g font-size="11" fill="var(--muted)" text-anchor="middle">
+      <text x="120" y="228">2017</text><text x="280" y="228">2021 (+27%)</text><text x="440" y="228">2023 (+13%)</text><text x="590" y="228">2025 (+8%)</text>
+    </g>
+  </svg>
+  <p class="src">Source: <code>02-data/cost_revisions.csv</code>, from the published story; escalation recomputed by <code>03-harness/build.py</code>.</p>
+</section>
+
+<!-- 2. passengers vs capacity -->
+<section class="fig">
+  <h2>Built for the hub that left</h2>
+  <p class="sub">The new terminal is designed for 13 to 15 million passengers a year. Demand has not touched that band since before US Airways de-hubbed Pittsburgh in December 2004.</p>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--blue)"></i> passengers (millions)</span>
+    <span><i class="sw" style="background:var(--aqua);opacity:.5"></i> new terminal design capacity (13-15M)</span>
+  </div>
+  <svg viewBox="0 0 640 250" role="img" aria-label="Passengers fell from about 20 million in 1999 to 7.8 million in 2013 and 9.95 million in 2024, well below the 13 to 15 million design band">
+    <!-- y: 0..22M mapped 210..30 (span 180). x: 1999..2024 mapped 70..600 -->
+    <!-- design band 13->y=210-13/22*180=103.6 ; 15->210-15/22*180=87.3 -->
+    <rect x="70" y="87.3" width="530" height="16.3" fill="var(--aqua)" opacity="0.18"/>
+    <line x1="70" y1="87.3" x2="600" y2="87.3" stroke="var(--aqua)" stroke-width="1" stroke-dasharray="4 3" opacity=".7"/>
+    <line x1="70" y1="103.6" x2="600" y2="103.6" stroke="var(--aqua)" stroke-width="1" stroke-dasharray="4 3" opacity=".7"/>
+    <text x="596" y="84" text-anchor="end" fill="var(--aqua)" font-size="10.5">design capacity 13-15M</text>
+    <!-- axis -->
+    <line x1="70" y1="210" x2="600" y2="210" stroke="var(--base)" stroke-width="1"/>
+    <g fill="var(--muted)" font-size="10.5" text-anchor="middle">
+      <text x="70" y="226">1999</text><text x="197" y="226">2004</text><text x="366" y="226">2013</text><text x="600" y="226">2024</text>
+    </g>
+    <!-- de-hubbing marker at 2004: x=(2004-1999)/25*530+70=176 -->
+    <line x1="176" y1="30" x2="176" y2="210" stroke="var(--red)" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>
+    <text x="180" y="44" fill="var(--red)" font-size="10.5">US Airways de-hubs, Dec 2004</text>
+    <!-- points: 1999 20M x=70 y=46.4; 2002 15.1 x=(3/25*530)+70=133.6 y=86.5; 2013 7.8 x=366.8 y=146.2; 2024 9.95 x=600 y=128.6 -->
+    <polyline points="70,46.4 133.6,86.5 366.8,146.2 600,128.6" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
+    <g fill="var(--blue)"><circle cx="70" cy="46.4" r="5"/><circle cx="133.6" cy="86.5" r="5"/><circle cx="366.8" cy="146.2" r="5"/><circle cx="600" cy="128.6" r="5"/></g>
+    <g font-size="12" font-weight="650" fill="var(--ink)">
+      <text x="70" y="38">~20M</text><text x="118" y="80">15.1M</text><text x="352" y="164">7.8M</text><text x="566" y="122" text-anchor="end">9.95M</text>
+    </g>
+  </svg>
+  <div class="vac"><b>The gap.</b> 2024 demand sits 31 to 51 percent below the terminal's design capacity. Airport officials did not explain, at the ribbon-cutting, why it was built for 13 to 15 million.</div>
+  <p class="src">Source: <code>02-data/passengers.csv</code>, <code>capacity.csv</code>, from the published story.</p>
+</section>
+
+<!-- 3. the debt revealed -->
+<section class="fig">
+  <h2>The debt the ribbon-cutting did not mention</h2>
+  <p class="sub">At the event, the authority named $129.7M federal and $80M state and stopped there. The audited 2024 financial report supplies the rest.</p>
+  <svg viewBox="0 0 640 120" role="img" aria-label="Funding: 209.7 million in grants against roughly 1.66 billion in revenue bonds">
+    <!-- total 1867.9M over 560px from x=40; grants 209.7 -> 62.9px, bonds 1658.2 -> 497px -->
+    <rect x="40" y="30" width="62.9" height="40" rx="5" fill="var(--aqua)"><title>$209.7M federal + state grants</title></rect>
+    <rect x="105.9" y="30" width="497" height="40" rx="5" fill="var(--blue)"><title>~$1,658M airport revenue bonds (Series 2021 + 2023 + April 2025)</title></rect>
+    <text x="46" y="92" fill="var(--aqua)" font-size="12" font-weight="650">$209.7M grants</text>
+    <text x="596" y="92" text-anchor="end" fill="var(--blue)" font-size="12" font-weight="650">~$1.66B revenue bonds</text>
+    <text x="40" y="20" fill="var(--muted)" font-size="10.5">Roughly 11 cents of every funding dollar is grant money; the rest is borrowed against airport revenues.</text>
+  </svg>
+  <div class="tile-row" style="margin-top:.9rem">
+    <div class="tile"><div class="n">$832.67M</div><div class="l">Series 2021 bonds (Aug 2021)</div></div>
+    <div class="tile"><div class="n">~$415M</div><div class="l">Series 2023 bonds (Oct 2023)</div></div>
+    <div class="tile"><div class="n">~$410.5M</div><div class="l">senior-lien bonds (Apr 2025)</div></div>
+    <div class="tile"><div class="n">$77-81M</div><div class="l">annual debt service, 2026-2029</div></div>
+    <div class="tile"><div class="n">$2.505B</div><div class="l">principal + interest to maturity (2056)</div></div>
+    <div class="tile"><div class="n">1.25&times;</div><div class="l">debt-service coverage covenant</div></div>
+  </div>
+  <p class="src">Source: <code>02-data/financing.csv</code>, <code>debt_service.csv</code>, from the Allegheny County Airport Authority's audited 2024 Annual Comprehensive Financial Report (archived, hashed). Bonds fund the Terminal Modernization Program; the 2019 report shows the authority near debt-free beforehand.</p>
+</section>
+
+<!-- 4. jobs claim -->
+<section class="fig">
+  <h2>The economic-impact claims</h2>
+  <p class="sub">These are the authority's commissioned figures, archived and attributed, not independently verified here.</p>
+  <div class="tile-row">
+    <div class="tile"><div class="n">14,300</div><div class="l">jobs claimed (7,800 direct + 6,500 indirect)</div></div>
+    <div class="tile"><div class="n">$2.5B</div><div class="l">economic impact claimed</div></div>
+    <div class="tile"><div class="n">90%</div><div class="l">local labor and materials, claimed</div></div>
+    <div class="tile"><div class="n">?</div><div class="l">how many of 14,300 jobs are permanent &mdash; not disclosed</div></div>
+  </div>
+  <p class="src">Source: <code>02-data/impact_claims.csv</code>; the underlying commissioned economic-impact study is archived (<code>acaa-economic-impact-study</code>).</p>
+</section>
+
+<p class="src" style="margin-top:2rem">Pittsburgh Airport Terminal Record &middot; Brian Nuckols &middot; data CC BY 4.0. Companion to the reporting published in the West Hills Gazette, Oct. 11, 2025. Every number reproduces from the archived sources.</p>
+</div>
+</body>
+</html>
