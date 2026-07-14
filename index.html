@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pittsburgh Airport Terminal Record</title>
+<style>
+  :root{--ink:#1a1a1a;--soft:#4a4a4a;--paper:#fbfaf7;--rule:#d9d4c8;--accent:#1c5cab;--accent-soft:#e7eefa;--card:#fff;}
+  @media (prefers-color-scheme:dark){:root{--ink:#f4f2e9;--soft:#c3c2b7;--paper:#0f130f;--rule:#26302a;--accent:#5598e7;--accent-soft:#152232;--card:#181a17;}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Palatino Linotype",serif;line-height:1.6}
+  .wrap{max-width:52rem;margin:0 auto;padding:3rem 1.4rem 5rem}
+  .kicker{font-family:-apple-system,system-ui,sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 .4rem}
+  h1{font-size:2rem;line-height:1.15;margin:0 0 .3rem;letter-spacing:-.01em}
+  .sub{color:var(--soft);font-style:italic;margin:0 0 1.4rem}
+  .stat-strip{display:flex;flex-wrap:wrap;gap:1.4rem;font-family:-apple-system,system-ui,sans-serif;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.9rem 0;margin:0 0 2rem}
+  .stat-strip b{display:block;font-size:1.35rem;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums}
+  .stat-strip span{font-size:.78rem;color:var(--soft)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+  a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1.1rem 1.2rem;transition:transform .1s,border-color .1s}
+  a.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+  a.card.big{grid-column:1/-1;background:var(--accent-soft);border-color:var(--accent)}
+  .card h2{font-family:-apple-system,system-ui,sans-serif;font-size:1.05rem;margin:0 0 .25rem}
+  .card.big h2{font-size:1.3rem}
+  .card p{font-size:.88rem;color:var(--soft);margin:0}
+  .card .go{font-family:-apple-system,system-ui,sans-serif;font-size:.8rem;color:var(--accent);margin-top:.5rem;display:inline-block}
+  h3.sec{font-family:-apple-system,system-ui,sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:2rem 0 .7rem}
+  ul.docs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1.5rem}
+  @media(max-width:600px){ul.docs{grid-template-columns:1fr}}
+  ul.docs a{color:var(--accent);text-decoration:none;font-family:-apple-system,system-ui,sans-serif;font-size:.9rem}
+  ul.docs a:hover{text-decoration:underline}
+  .check{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.2rem;margin-top:1.5rem;font-size:.9rem}
+  code{font-family:"Cascadia Code",Consolas,monospace;background:var(--accent-soft);padding:.1rem .4rem;border-radius:4px;font-size:.85em}
+  .foot{color:var(--soft);font-size:.82rem;margin-top:2rem;border-top:1px solid var(--rule);padding-top:1rem;font-family:-apple-system,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">Open me first</p>
+  <h1>The Pittsburgh Airport Terminal Record</h1>
+  <p class="sub">Everything in the package, one click away. Reporting and data by Brian Nuckols for the West Hills Gazette.</p>
+
+  <div class="stat-strip">
+    <div><b>+54%</b><span>budget, 2017 to 2025</span></div>
+    <div><b>9.95M</b><span>2024 demand vs a 13-15M design</span></div>
+    <div><b>$1.25B</b><span>bonds the authority did not total</span></div>
+    <div><b>$2.5B</b><span>debt service to 2056</span></div>
+  </div>
+
+  <div class="grid">
+    <a class="card big" href="site/index.html">
+      <h2>&#9654; The story</h2>
+      <p>Start here. A $1.7 billion terminal built for the hub that left, with the debt the ribbon-cutting did not mention reconstructed from the audited record. This is the piece to send an editor.</p>
+      <span class="go">Read the story &rarr;</span>
+    </a>
+
+    <a class="card" href="appendix-dataviz/index.html">
+      <h2>The charts</h2>
+      <p>The cost curve, the passengers-vs-capacity gap, the debt revealed, and the authority's jobs claims.</p>
+      <span class="go">Open &rarr;</span>
+    </a>
+
+    <a class="card" href="FACT-CHECK.md">
+      <h2>The fact-check</h2>
+      <p>Every figure traced to its source, the three vacuums the story named, and the debt reconstructed from the 2024 audit.</p>
+      <span class="go">Open &rarr;</span>
+    </a>
+
+    <a class="card" href="05-sources/index.html">
+      <h2>The sourcing</h2>
+      <p>The ribbon-cutting roster, the spokesman's unanswered right-of-reply, and the audited documents behind every number.</p>
+      <span class="go">Open &rarr;</span>
+    </a>
+
+    <a class="card" href="spreadsheet/Pittsburgh-Airport-Terminal-Record.xlsx">
+      <h2>The spreadsheet</h2>
+      <p>The Open the Books&ndash;style workbook: eight tabs, from the cost curve to the debt-service schedule to the sources. Downloads.</p>
+      <span class="go">Download the .xlsx &rarr;</span>
+    </a>
+  </div>
+
+  <h3 class="sec">The written record</h3>
+  <ul class="docs">
+    <li><a href="README.md">README &middot; the reader contract</a></li>
+    <li><a href="FACT-CHECK.md">FACT-CHECK &middot; every figure, traced</a></li>
+    <li><a href="METHODOLOGY.md">METHODOLOGY &middot; what this measures</a></li>
+    <li><a href="PORTABILITY.md">PORTABILITY &middot; run it on any project</a></li>
+    <li><a href="START-HERE.md">START-HERE &middot; orientation</a></li>
+    <li><a href="01-sources-archive/PROVENANCE.md">PROVENANCE &middot; where each source came from</a></li>
+  </ul>
+
+  <div class="check">
+    <b>Check the work.</b> Nothing here asks for trust. From the package folder:
+    <br><code>python 03-harness/check.py</code>
+    <br>It re-hashes every archived source and recomputes the 54% escalation, the 31&ndash;51% capacity gap, the $1.25B in Modernization Program bonds, and the $2.5B debt service, then prints one verdict.
+  </div>
+
+  <p class="foot">If the links above do not open, you are viewing this file directly. Run <code>python -m http.server</code> in this folder and open <code>http://127.0.0.1:8000/</code>. The Markdown docs render best on GitHub; locally they open as plain text.</p>
+</div>
+</body>
+</html>
