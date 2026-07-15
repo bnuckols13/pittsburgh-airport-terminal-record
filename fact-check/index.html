@@ -74,6 +74,8 @@
   .srclinks a{font:600 .8rem/1 system-ui,sans-serif;text-decoration:none;border:1px solid var(--ring);border-radius:7px;padding:.42rem .7rem;color:var(--ink);background:var(--surface2);display:inline-flex;gap:.35rem;align-items:center}
   .srclinks a:hover{border-color:var(--blue);color:var(--blue)}
   .srclinks .arch{color:var(--muted)}
+  .srclinks .fp{font-family:"Cascadia Code",Consolas,ui-monospace,monospace;font-weight:600;font-size:.74rem;color:var(--muted);letter-spacing:.01em}
+  .srclinks .fp:hover{border-color:var(--blue);color:var(--blue)}
   .empty{color:var(--muted);text-align:center;padding:2rem;display:none}
   .verify{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:1rem 1.2rem;margin-top:1.6rem;font-size:.9rem}
   .verify code{background:var(--surface2);padding:.12rem .4rem;border-radius:5px;font-size:.85em}
@@ -87,7 +89,7 @@
 <div class="wrap">
   <p class="kick">Fact-check · every figure, traced</p>
   <h1>Every number in the story, traced to the document behind it</h1>
-  <p class="lede">The airport's figures, each mapped to its source, what that source says, and a verdict. The accountability numbers the Authority would not give at the ribbon-cutting were reconstructed from its own audited financial report. Filter by category, search the text, and open any figure for its verdict and a direct link to both the original source and the archived, hashed copy.</p>
+  <p class="lede">The airport's figures, each mapped to its source, what that source says, and a verdict. The accountability numbers the Authority would not give at the ribbon-cutting were reconstructed from its own audited financial report. Filter by category, search the text, and open any figure for its verdict, a link to the original source, the archived copy, and its SHA-256 fingerprint (hover it for the full hash; it matches what <code>verify.py</code> checks).</p>
   <p class="backlink"><a href="../site/index.html">← Back to the story</a> · <a href="../index.html">package home</a> · <a href="../FACT-CHECK.md">plain-text version</a></p>
 
   <div class="spine-box">
@@ -130,13 +132,13 @@
 
 <script>
 const SRC = {
-  "story-published":{t:"West Hills Gazette — the published story",u:"https://westhillsgazette.com/pittsburgh-airport-cuts-ribbon-on-1-75-billion-terminal/",p:"../01-sources-archive/raw/story-published.html"},
-  "acaa-acfr-2024":{t:"ACAA — audited 2024 Annual Comprehensive Financial Report",u:"https://flypittsburgh.com/wp-content/themes/Divi-ACAA/reports-financials/annual-comprehensive-financial-reports/Allegheny_County_Airport_Authority-2024_ACFR.pdf",p:"../01-sources-archive/raw/acaa-acfr-2024.pdf"},
-  "acaa-cafr-2019":{t:"ACAA — audited 2019 Comprehensive Annual Financial Report",u:"https://flypittsburgh.com/wp-content/uploads/2020/04/Comprehensive_Annual_Financial_Report_For_the_Year_Ended_Dec._31_2019.pdf",p:"../01-sources-archive/raw/acaa-cafr-2019.pdf"},
-  "faa-iija-terminals":{t:"FAA — Airport Terminals Program (IIJA)",u:"https://www.faa.gov/iija/airport-terminals",p:"../01-sources-archive/raw/faa-iija-terminals.html"},
-  "deluzio-grant-2024":{t:"Rep. Chris Deluzio — federal grant release",u:"https://deluzio.house.gov/media/press-releases/deluzio-announces-105-million-federal-funding-new-pittsburgh-international",p:"../01-sources-archive/raw/deluzio-grant-2024.html"},
-  "acaa-economic-impact-study":{t:"ACAA — commissioned Economic Impact Study",u:"https://flypittsburgh.com/wp-content/themes/Divi-ACAA/reports-financials/economic-impact/Economic-Impact-Study-Core-Report_Final.pdf",p:"../01-sources-archive/raw/acaa-economic-impact-study.pdf"},
-  "cap-pit-terminal":{t:"Center for American Progress — PIT terminal write-up",u:"https://www.americanprogress.org/article/pittsburgh-international-airport-terminal-modernization-program/",p:"../01-sources-archive/raw/cap-pit-terminal.html"}
+  "story-published":{t:"West Hills Gazette — the published story",u:"https://westhillsgazette.com/pittsburgh-airport-cuts-ribbon-on-1-75-billion-terminal/",p:"../01-sources-archive/raw/story-published.html",h:"48d33d0d80335e6e5eb3522792ff237c56fb419ed8c397c961e8586a663e0652"},
+  "acaa-acfr-2024":{t:"ACAA — audited 2024 Annual Comprehensive Financial Report",u:"https://flypittsburgh.com/wp-content/themes/Divi-ACAA/reports-financials/annual-comprehensive-financial-reports/Allegheny_County_Airport_Authority-2024_ACFR.pdf",p:"../01-sources-archive/raw/acaa-acfr-2024.pdf",h:"89eee05fa77406e0016e38c6b2022050a9809fd18b25ffadd4b9359ca6443c59"},
+  "acaa-cafr-2019":{t:"ACAA — audited 2019 Comprehensive Annual Financial Report",u:"https://flypittsburgh.com/wp-content/uploads/2020/04/Comprehensive_Annual_Financial_Report_For_the_Year_Ended_Dec._31_2019.pdf",p:"../01-sources-archive/raw/acaa-cafr-2019.pdf",h:"d5db8f8d289dbd97b2f6cff86287ef97bbfc4fbbe5621131391b532184bf9b26"},
+  "faa-iija-terminals":{t:"FAA — Airport Terminals Program (IIJA)",u:"https://www.faa.gov/iija/airport-terminals",p:"../01-sources-archive/raw/faa-iija-terminals.html",h:"227818032c159fe04f53f4492b2dadd72812be7b6e84d2bed6dfa8d35ee9bfe0"},
+  "deluzio-grant-2024":{t:"Rep. Chris Deluzio — federal grant release",u:"https://deluzio.house.gov/media/press-releases/deluzio-announces-105-million-federal-funding-new-pittsburgh-international",p:"../01-sources-archive/raw/deluzio-grant-2024.html",h:"e4fa956720e236495dd291c71b68f28682aeb779c2349f3ad82da4c2a1f649cb"},
+  "acaa-economic-impact-study":{t:"ACAA — commissioned Economic Impact Study",u:"https://flypittsburgh.com/wp-content/themes/Divi-ACAA/reports-financials/economic-impact/Economic-Impact-Study-Core-Report_Final.pdf",p:"../01-sources-archive/raw/acaa-economic-impact-study.pdf",h:"b33c45b320d648f25da64d697182cd4b0fb48f1c9b540832768bf1841d664fee"},
+  "cap-pit-terminal":{t:"Center for American Progress — PIT terminal write-up",u:"https://www.americanprogress.org/article/pittsburgh-international-airport-terminal-modernization-program/",p:"../01-sources-archive/raw/cap-pit-terminal.html",h:"14a2ab7a6319f9158a0df08409fb67a632531d97e65edb5d1c8f5398775a53f1"}
 };
 const CLAIMS = [
   {id:"A0",side:"capacity",claim:"Cost rose 54% while 2024 demand sits 31–51% below the terminal's design capacity.",who:"The two curves the story turns on",src:"story-published",says:"$1.1B (2017) → $1.7B (2025) is +54% / ~$600M; 9.95M passengers in 2024 against a 13–15M design is 31–51% below capacity. Both recompute from the ledgers.",verdict:"Reproduces from the dataset (build.py). The pairing is the story.",tone:"spine",vlabel:"The spine",spine:true},
@@ -188,7 +190,8 @@ function render(){
         <div class="verd"><b>Verdict:</b> ${c.verdict}</div>
         <div class="srclinks">
           <a href="${s.u}" target="_blank" rel="noopener">Source: ${s.t} ↗</a>
-          <a class="arch" href="${s.p}" target="_blank" rel="noopener">Archived copy (hashed)</a>
+          <a class="arch" href="${s.p}" target="_blank" rel="noopener">Archived copy</a>
+          <a class="fp" href="../01-sources-archive/MANIFEST.md" title="SHA-256 of the archived file (full table in MANIFEST.md):&#10;${s.h}">sha256 ${s.h.slice(0,16)}…</a>
         </div>
       </div>`;
     const head=el.querySelector('.head');
