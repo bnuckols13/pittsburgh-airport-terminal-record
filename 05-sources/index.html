@@ -20,6 +20,10 @@
   .row .t{color:var(--muted);font-size:.8rem;margin-top:.15rem}
   .flag{border-left:3px solid var(--red);padding-left:.8rem;color:var(--ink2)}
   .doc{font-size:.9rem;color:var(--ink2);margin:.3rem 0}
+  .rec{font-size:.8rem;margin-top:.45rem;color:var(--muted)}
+  .rec a{color:var(--blue);text-decoration:none;font-weight:600}
+  .rec a:hover{text-decoration:underline}
+  .rec .sep{color:var(--muted);font-weight:400;margin:0 .4rem}
   code{font-size:.85em}
   a{color:var(--blue)}
 </style>
@@ -43,13 +47,21 @@
 
   <h2>Documentary record (archived and hashed)</h2>
   <p class="doc">Every source below is captured in <code>01-sources-archive/raw/</code> with a SHA-256 sidecar and listed in <code>MANIFEST.md</code>.</p>
-  <div class="row"><span class="n">Allegheny County Airport Authority — 2024 Annual Comprehensive Financial Report</span><div class="t">Audited. The bond series, par amounts, and the debt-service schedule to 2056</div></div>
-  <div class="row"><span class="n">Allegheny County Airport Authority — 2019 Comprehensive Annual Financial Report</span><div class="t">Audited. The near-debt-free baseline before the terminal program</div></div>
-  <div class="row"><span class="n">FAA — Airport Terminals Program (IIJA)</span> <span class="r">&middot;</span> <span class="n">Deluzio grant release</span><div class="t">The federal funding thread</div></div>
-  <div class="row"><span class="n">ACAA Economic Impact Study</span><div class="t">The commissioned source of the 14,300-jobs and $2.5B claims</div></div>
-  <div class="row"><span class="n">Center for American Progress — PIT Terminal Modernization</span><div class="t">An independent description of the project scope and financing</div></div>
+  <div class="row"><span class="n">Allegheny County Airport Authority &mdash; 2024 Annual Comprehensive Financial Report</span><div class="t">Audited. The bond series, par amounts, and the debt-service schedule to 2056</div>
+    <div class="rec">Document: <a href="../01-sources-archive/raw/acaa-acfr-2024.pdf">archived copy (hashed)</a><span class="sep">&middot;</span><a href="https://flypittsburgh.com/wp-content/themes/Divi-ACAA/reports-financials/annual-comprehensive-financial-reports/Allegheny_County_Airport_Authority-2024_ACFR.pdf">original &#8599;</a></div></div>
+  <div class="row"><span class="n">Allegheny County Airport Authority &mdash; 2019 Comprehensive Annual Financial Report</span><div class="t">Audited. The near-debt-free baseline before the terminal program</div>
+    <div class="rec">Document: <a href="../01-sources-archive/raw/acaa-cafr-2019.pdf">archived copy (hashed)</a><span class="sep">&middot;</span><a href="https://flypittsburgh.com/wp-content/uploads/2020/04/Comprehensive_Annual_Financial_Report_For_the_Year_Ended_Dec._31_2019.pdf">original &#8599;</a></div></div>
+  <div class="row"><span class="n">FAA &mdash; Airport Terminals Program (IIJA)</span><div class="t">The federal program behind the $129.7M in grants</div>
+    <div class="rec">Document: <a href="../01-sources-archive/raw/faa-iija-terminals.html">archived copy (hashed)</a><span class="sep">&middot;</span><a href="https://www.faa.gov/iija/airport-terminals">original &#8599;</a></div></div>
+  <div class="row"><span class="n">Rep. Chris Deluzio &mdash; federal grant release</span><div class="t">A documented $10.5M tranche toward the terminal</div>
+    <div class="rec">Document: <a href="../01-sources-archive/raw/deluzio-grant-2024.html">archived copy (hashed)</a><span class="sep">&middot;</span><a href="https://deluzio.house.gov/media/press-releases/deluzio-announces-105-million-federal-funding-new-pittsburgh-international">original &#8599;</a></div></div>
+  <div class="row"><span class="n">ACAA Economic Impact Study</span><div class="t">The commissioned source of the 14,300-jobs and $2.5B claims</div>
+    <div class="rec">Document: <a href="../01-sources-archive/raw/acaa-economic-impact-study.pdf">archived copy (hashed)</a><span class="sep">&middot;</span><a href="https://flypittsburgh.com/wp-content/themes/Divi-ACAA/reports-financials/economic-impact/Economic-Impact-Study-Core-Report_Final.pdf">original &#8599;</a></div></div>
+  <div class="row"><span class="n">Center for American Progress &mdash; PIT Terminal Modernization</span><div class="t">An independent description of the project scope and financing</div>
+    <div class="rec">Document: <a href="../01-sources-archive/raw/cap-pit-terminal.html">archived copy (hashed)</a><span class="sep">&middot;</span><a href="https://www.americanprogress.org/article/pittsburgh-international-airport-terminal-modernization-program/">original &#8599;</a></div></div>
 
-  <p class="doc" style="margin-top:1.6rem">Sources index with URLs: <a href="../01-sources-archive/sources.json">sources.json</a> &middot; hashes: <a href="../01-sources-archive/MANIFEST.md">MANIFEST.md</a></p>
+  <p class="doc" style="margin-top:1.6rem;color:var(--muted);font-size:.82rem">A note on the record: this was coverage of a public ceremony, so the officials above are quoted from their remarks at the event, not from recorded sit-down interviews. The accountability answers the Authority declined to give at the podium were reconstructed from its own audited financial reports, each archived here and fixed by a SHA-256 hash. The spokesman's non-response is recorded as it happened.</p>
+  <p class="doc" style="margin-top:.6rem">Sources index with URLs: <a href="../01-sources-archive/sources.json">sources.json</a> &middot; hashes: <a href="../01-sources-archive/MANIFEST.md">MANIFEST.md</a></p>
 </div>
 </body>
 </html>
