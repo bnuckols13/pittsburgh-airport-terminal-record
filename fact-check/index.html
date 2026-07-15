@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fact-check — Pittsburgh Airport Terminal Record</title>
+<style>
+  :root{
+    --plane:#f4f3ef;--surface:#fcfcfb;--surface2:#f7f6f2;
+    --ink:#12110f;--ink2:#4a4843;--muted:#8a887f;
+    --ring:rgba(17,17,15,.11);--ring2:rgba(17,17,15,.06);
+    --blue:#2a78d6;--orange:#c85a2a;--teal:#0f8a6b;--violet:#5b4b8a;--gray:#7d7b73;
+    --ok:#0b8a4d;--caution:#b8801a;--gap:#b5502a;--spine:#1c5cab;
+    --max:60rem;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --plane:#0e0f10;--surface:#181a19;--surface2:#1f2220;
+    --ink:#f2f4f2;--ink2:#c3c2b7;--muted:#8f8d84;
+    --ring:rgba(255,255,255,.13);--ring2:rgba(255,255,255,.06);
+    --blue:#5a9bef;--orange:#e08a5a;--teal:#3bbf9a;--violet:#a99ff0;--gray:#a5a39a;
+    --ok:#37b978;--caution:#e0b34a;--gap:#e08a5a;--spine:#5a9bef;
+  }}
+  :root[data-theme=dark]{--plane:#0e0f10;--surface:#181a19;--surface2:#1f2220;--ink:#f2f4f2;--ink2:#c3c2b7;--muted:#8f8d84;--ring:rgba(255,255,255,.13);--ring2:rgba(255,255,255,.06);--blue:#5a9bef;--orange:#e08a5a;--teal:#3bbf9a;--violet:#a99ff0;--gray:#a5a39a;--ok:#37b978;--caution:#e0b34a;--gap:#e08a5a;--spine:#5a9bef}
+  :root[data-theme=light]{--plane:#f4f3ef;--surface:#fcfcfb;--surface2:#f7f6f2;--ink:#12110f;--ink2:#4a4843;--muted:#8a887f;--ring:rgba(17,17,15,.11);--ring2:rgba(17,17,15,.06);--blue:#2a78d6;--orange:#c85a2a;--teal:#0f8a6b;--violet:#5b4b8a;--gray:#7d7b73;--ok:#0b8a4d;--caution:#b8801a;--gap:#b5502a;--spine:#1c5cab}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--max);margin:0 auto;padding:2.4rem 1.1rem 5rem}
+  a{color:var(--blue)}
+  .kick{font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 .4rem}
+  h1{font-size:1.7rem;line-height:1.14;margin:0 0 .5rem;letter-spacing:-.01em}
+  .lede{color:var(--ink2);max-width:46rem;margin:0 0 1.4rem}
+  .backlink{font-size:.85rem;margin:0 0 1.6rem}
+  .spine-box{background:var(--surface);border:1px solid var(--ring);border-left:4px solid var(--spine);border-radius:10px;padding:1rem 1.2rem;margin:0 0 1.3rem}
+  .spine-box b{color:var(--spine)}
+  h2{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:1.8rem 0 .7rem}
+  .recon{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem;margin-bottom:.6rem}
+  @media(max-width:680px){.recon{grid-template-columns:1fr}}
+  .rc{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:.85rem .95rem}
+  .rc .h{font-weight:700;font-size:.92rem;margin-bottom:.25rem}
+  .rc .b{font-size:.85rem;color:var(--ink2)}
+  .rc .num{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:700}
+  .controls{position:sticky;top:0;z-index:5;background:var(--plane);padding:.7rem 0 .6rem;margin-bottom:.3rem;border-bottom:1px solid var(--ring2)}
+  .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.55rem}
+  .chip{border:1px solid var(--ring);background:var(--surface);color:var(--ink2);border-radius:999px;padding:.32rem .8rem;font:600 .82rem/1 system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
+  .chip[aria-pressed=true]{background:var(--ink);color:var(--plane);border-color:var(--ink)}
+  .chip .dot{width:9px;height:9px;border-radius:50%}
+  .chip.cost .dot{background:var(--orange)} .chip.cap .dot{background:var(--blue)}
+  .chip.fin .dot{background:var(--teal)} .chip.clm .dot{background:var(--violet)} .chip.ctx .dot{background:var(--gray)}
+  .searchrow{display:flex;gap:.5rem;align-items:center}
+  .searchrow input{flex:1;background:var(--surface);border:1px solid var(--ring);border-radius:8px;padding:.5rem .7rem;color:var(--ink);font:.9rem system-ui,sans-serif}
+  .count{font-size:.8rem;color:var(--muted);white-space:nowrap}
+  .list{margin-top:1rem;display:flex;flex-direction:column;gap:.65rem}
+  .card{background:var(--surface);border:1px solid var(--ring);border-radius:11px;overflow:hidden}
+  .card.spine{border-color:var(--spine)}
+  .head{display:grid;grid-template-columns:auto 1fr auto auto;gap:.7rem;align-items:start;padding:.9rem 1rem;cursor:pointer}
+  .side{font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;font-weight:800;padding:.28rem .5rem;border-radius:6px;white-space:nowrap;margin-top:.1rem}
+  .side.cost{background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--orange)}
+  .side.cap{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
+  .side.fin{background:color-mix(in srgb,var(--teal) 18%,transparent);color:var(--teal)}
+  .side.clm{background:color-mix(in srgb,var(--violet) 20%,transparent);color:var(--violet)}
+  .side.ctx{background:color-mix(in srgb,var(--gray) 20%,transparent);color:var(--ink2)}
+  .claim{font-weight:600;line-height:1.4}
+  .who{font-size:.8rem;color:var(--muted);margin-top:.2rem}
+  .verdict{font-size:.72rem;font-weight:700;text-align:right;white-space:nowrap;padding-top:.15rem}
+  .v-ok{color:var(--ok)} .v-caution{color:var(--caution)} .v-gap{color:var(--gap)} .v-spine{color:var(--spine)}
+  .chev{color:var(--muted);transition:transform .15s;font-size:.9rem;margin-top:.15rem}
+  .card.open .chev{transform:rotate(90deg)}
+  .body{display:none;padding:0 1rem 1rem;border-top:1px solid var(--ring2)}
+  .card.open .body{display:block}
+  .body .label{font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:.9rem 0 .3rem}
+  .body .says{color:var(--ink);background:var(--surface2);border-radius:8px;padding:.7rem .85rem;font-size:.92rem}
+  .body .verd{color:var(--ink2);font-size:.9rem;margin-top:.5rem}
+  .srclinks{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem}
+  .srclinks a{font:600 .8rem/1 system-ui,sans-serif;text-decoration:none;border:1px solid var(--ring);border-radius:7px;padding:.42rem .7rem;color:var(--ink);background:var(--surface2);display:inline-flex;gap:.35rem;align-items:center}
+  .srclinks a:hover{border-color:var(--blue);color:var(--blue)}
+  .srclinks .arch{color:var(--muted)}
+  .empty{color:var(--muted);text-align:center;padding:2rem;display:none}
+  .verify{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:1rem 1.2rem;margin-top:1.6rem;font-size:.9rem}
+  .verify code{background:var(--surface2);padding:.12rem .4rem;border-radius:5px;font-size:.85em}
+  .foot{color:var(--muted);font-size:.8rem;margin-top:1.6rem;border-top:1px solid var(--ring2);padding-top:1rem}
+  .toggle{position:fixed;top:.7rem;right:.7rem;background:var(--surface);border:1px solid var(--ring);color:var(--ink2);border-radius:999px;padding:.3rem .7rem;font:.72rem system-ui,sans-serif;cursor:pointer;z-index:9}
+  .exp{background:none;border:0;color:var(--blue);font:600 .8rem system-ui,sans-serif;cursor:pointer;padding:0}
+</style>
+</head>
+<body>
+<button class="toggle" onclick="var r=document.documentElement,d=r.getAttribute('data-theme')==='dark';r.setAttribute('data-theme',d?'light':'dark')">◐ theme</button>
+<div class="wrap">
+  <p class="kick">Fact-check · every figure, traced</p>
+  <h1>Every number in the story, traced to the document behind it</h1>
+  <p class="lede">The airport's figures, each mapped to its source, what that source says, and a verdict. The accountability numbers the Authority would not give at the ribbon-cutting were reconstructed from its own audited financial report. Filter by category, search the text, and open any figure for its verdict and a direct link to both the original source and the archived, hashed copy.</p>
+  <p class="backlink"><a href="../site/index.html">← Back to the story</a> · <a href="../index.html">package home</a> · <a href="../FACT-CHECK.md">plain-text version</a></p>
+
+  <div class="spine-box">
+    <b>The spine.</b> A $1.7 billion terminal, its budget up 54 percent, opened for a level of traffic Pittsburgh has not seen since the US Airways hub. In 2024 it served 9.95 million passengers against a 13-to-15-million design, 31 to 51 percent below capacity. And the debt behind it, which the Authority did not total at the podium, its own audited report puts at $1.25 billion outstanding and $2.5 billion in service to 2056.
+  </div>
+
+  <h2>Three things reconciled</h2>
+  <div class="recon">
+    <div class="rc"><div class="h">54%, not 55%</div><div class="b">The escalation is <span class="num">54.5%</span>. The story reports 54% (600/1100 floored); this package matches the published figure rather than round up.</div></div>
+    <div class="rc"><div class="h">$1.75B vs $1.7B</div><div class="b">The ribbon-cutting headline said <span class="num">$1.75B</span>; the final cost of record is <span class="num">$1.7B</span>. The dataset holds the four dated budgets.</div></div>
+    <div class="rc"><div class="h">Inferred → audited</div><div class="b">The undisclosed bond total was first an inferred residual (~$1.49B). The 2024 audit supplies the real figure: <span class="num">$1.248B</span> outstanding.</div></div>
+  </div>
+
+  <div class="controls">
+    <div class="chips" id="chips">
+      <button class="chip" data-side="all" aria-pressed="true">All <span class="count" id="cAll"></span></button>
+      <button class="chip cost" data-side="cost" aria-pressed="false"><span class="dot"></span>Cost</button>
+      <button class="chip cap" data-side="capacity" aria-pressed="false"><span class="dot"></span>Capacity</button>
+      <button class="chip fin" data-side="financing" aria-pressed="false"><span class="dot"></span>Financing</button>
+      <button class="chip clm" data-side="claim" aria-pressed="false"><span class="dot"></span>Authority claim</button>
+      <button class="chip ctx" data-side="context" aria-pressed="false"><span class="dot"></span>Context</button>
+    </div>
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Search figures, sources, verdicts…" aria-label="Search figures">
+      <span class="count" id="count"></span>
+      <button class="exp" id="expandAll">Expand all</button>
+    </div>
+  </div>
+
+  <div class="list" id="list"></div>
+  <div class="empty" id="empty">No figures match that filter.</div>
+
+  <div class="verify">
+    <b>Check the work.</b> Every figure above resolves to a source archived and hashed in <code>01-sources-archive/</code>. From the package folder:
+    <br><code>python 03-harness/verify.py</code>
+    <br>It re-hashes each source and fails if any figure cites evidence that is not in the archive. <code>python 03-harness/build.py --check</code> recomputes the cost, capacity, and debt figures.
+  </div>
+  <p class="foot">Reporter: Brian Nuckols · West Hills Gazette · story published Oct 11, 2025. Machine-readable sources: <code>02-data/</code> (cost, passengers, capacity, financing, debt service). Data CC BY 4.0.</p>
+</div>
+
+<script>
+const SRC = {
+  "story-published":{t:"West Hills Gazette — the published story",u:"https://westhillsgazette.com/pittsburgh-airport-cuts-ribbon-on-1-75-billion-terminal/",p:"../01-sources-archive/raw/story-published.html"},
+  "acaa-acfr-2024":{t:"ACAA — audited 2024 Annual Comprehensive Financial Report",u:"https://flypittsburgh.com/wp-content/themes/Divi-ACAA/reports-financials/annual-comprehensive-financial-reports/Allegheny_County_Airport_Authority-2024_ACFR.pdf",p:"../01-sources-archive/raw/acaa-acfr-2024.pdf"},
+  "acaa-cafr-2019":{t:"ACAA — audited 2019 Comprehensive Annual Financial Report",u:"https://flypittsburgh.com/wp-content/uploads/2020/04/Comprehensive_Annual_Financial_Report_For_the_Year_Ended_Dec._31_2019.pdf",p:"../01-sources-archive/raw/acaa-cafr-2019.pdf"},
+  "faa-iija-terminals":{t:"FAA — Airport Terminals Program (IIJA)",u:"https://www.faa.gov/iija/airport-terminals",p:"../01-sources-archive/raw/faa-iija-terminals.html"},
+  "deluzio-grant-2024":{t:"Rep. Chris Deluzio — federal grant release",u:"https://deluzio.house.gov/media/press-releases/deluzio-announces-105-million-federal-funding-new-pittsburgh-international",p:"../01-sources-archive/raw/deluzio-grant-2024.html"},
+  "acaa-economic-impact-study":{t:"ACAA — commissioned Economic Impact Study",u:"https://flypittsburgh.com/wp-content/themes/Divi-ACAA/reports-financials/economic-impact/Economic-Impact-Study-Core-Report_Final.pdf",p:"../01-sources-archive/raw/acaa-economic-impact-study.pdf"},
+  "cap-pit-terminal":{t:"Center for American Progress — PIT terminal write-up",u:"https://www.americanprogress.org/article/pittsburgh-international-airport-terminal-modernization-program/",p:"../01-sources-archive/raw/cap-pit-terminal.html"}
+};
+const CLAIMS = [
+  {id:"A0",side:"capacity",claim:"Cost rose 54% while 2024 demand sits 31–51% below the terminal's design capacity.",who:"The two curves the story turns on",src:"story-published",says:"$1.1B (2017) → $1.7B (2025) is +54% / ~$600M; 9.95M passengers in 2024 against a 13–15M design is 31–51% below capacity. Both recompute from the ledgers.",verdict:"Reproduces from the dataset (build.py). The pairing is the story.",tone:"spine",vlabel:"The spine",spine:true},
+  {id:"A1",side:"cost",claim:"The terminal's budget rose 54% (~$600M) over the original.",who:"West Hills Gazette, from the cost record",src:"story-published",says:"$1.1B announced Sept 2017; $1.39B (Feb 2021, +27%); $1.57B (Oct 2023, +13%); $1.7B final (Apr 2025, +8%). The full escalation is 54.5%.",verdict:"Reproduces from cost_revisions.csv; matches the published 54% (floored, not rounded to 55%).",tone:"ok",vlabel:"Reproduces"},
+  {id:"A2",side:"cost",claim:"The ribbon-cutting headline put the cost at $1.75 billion.",who:"West Hills Gazette",src:"story-published",says:"The final cost of record across the four revisions is $1.7B; $1.75B is the rounded ceremony figure.",verdict:"The headline rounds the $1.7B final cost.",tone:"caution",vlabel:"Rounded headline"},
+  {id:"A3",side:"capacity",claim:"The new terminal is designed for 13 to 15 million passengers a year.",who:"West Hills Gazette, from airport figures",src:"story-published",says:"Design capacity of 13–15M/yr, stated at the event and in the reporting.",verdict:"Attributed to the airport's design figures.",tone:"ok",vlabel:"Attributed"},
+  {id:"A4",side:"capacity",claim:"2024 demand was 9.95 million passengers, 31–51% below design.",who:"West Hills Gazette",src:"story-published",says:"9.95M in 2024; excess capacity is (13−9.95)/9.95 = 31% to (15−9.95)/9.95 = 51%.",verdict:"Recomputed from capacity.csv by build.py.",tone:"ok",vlabel:"Reproduces"},
+  {id:"A5",side:"capacity",claim:"Traffic peaked near 20M in the late 1990s and fell after the US Airways de-hubbing.",who:"West Hills Gazette",src:"story-published",says:"~20M peak (late 1990s); 15.1M (2002); US Airways de-hubs Pittsburgh in December 2004; a 7.8M low in 2013; 9.95M in 2024.",verdict:"The history behind the capacity gap; attributed to the story.",tone:"ok",vlabel:"Attributed"},
+  {id:"A6",side:"financing",claim:"The Authority disclosed $129.7M federal and $80M state; grants covered about a ninth of the funding.",who:"West Hills Gazette",src:"story-published",says:"$129.7M federal (IIJA) + $80M state = $209.7M, against ~$1.66B in revenue bonds. Bonds are repaid from airport revenues, not local taxes.",verdict:"The disclosed public money; the ratio computes from the financing ledger.",tone:"ok",vlabel:"Reproduces"},
+  {id:"A7",side:"financing",claim:"Series 2021 airport revenue bonds totaled $832.67M for the Modernization Program.",who:"Reconstructed from the audit",src:"acaa-acfr-2024",says:"Series 2021A (AMT) $719.85M + 2021B (Non-AMT) $112.82M, issued Aug 26 2021, for the Terminal Modernization Program.",verdict:"From the audited 2024 ACFR — a figure the Authority did not give at the ribbon-cutting.",tone:"ok",vlabel:"Audited"},
+  {id:"A8",side:"financing",claim:"Series 2023 bonds add ~$415M; $1.248B in Modernization bonds outstanding at year-end 2024.",who:"Reconstructed from the audit",src:"acaa-acfr-2024",says:"Series 2023A $346.96M plus 2023B and 2023C; the debt-service schedule shows combined 2021+2023 principal outstanding of $1,247,695,000.",verdict:"Reconstructed from the audited 2024 ACFR.",tone:"ok",vlabel:"Audited"},
+  {id:"A9",side:"financing",claim:"About $410.5M more in senior-lien bonds was issued in April 2025.",who:"Reconstructed from the audit",src:"acaa-acfr-2024",says:"~$410.5M in senior-lien airport revenue bonds, recorded as a subsequent event in the 2024 ACFR.",verdict:"Audited; postdates the reporting period — confirm final terms against the 2025 ACFR.",tone:"caution",vlabel:"Audited (subsequent)"},
+  {id:"A10",side:"financing",claim:"Debt service runs ~$77–81M a year and totals $2.505B in principal and interest to 2056.",who:"Reconstructed from the audit",src:"acaa-acfr-2024",says:"Debt-service schedule: roughly $77–81M/yr in 2026–2029; total principal $1,247.7M + interest $1,246.1M = $2,505.2M through maturity in 2056; a 1.25× coverage covenant.",verdict:"The debt service the Authority did not disclose, from its own audited schedule.",tone:"ok",vlabel:"Audited"},
+  {id:"A11",side:"financing",claim:"Before the program, the Authority was near debt-free.",who:"The 2019 baseline",src:"acaa-cafr-2019",says:"The 2019 CAFR shows the Authority had defeased ~$70.9M and carried little long-term airport revenue debt; the terminal bonds were issued afterward.",verdict:"Establishes the baseline — the bond stack is the terminal program's.",tone:"ok",vlabel:"Baseline"},
+  {id:"A12",side:"claim",claim:"The project supports 14,300 jobs (7,800 direct + 6,500 indirect).",who:"Allegheny County Airport Authority",src:"acaa-economic-impact-study",says:"The Authority's commissioned economic-impact study is the source; a construction-and-modeled figure.",verdict:"The Authority's claim, archived and attributed, not independently verified here.",tone:"caution",vlabel:"Authority's claim"},
+  {id:"A13",side:"claim",claim:"$2.5B economic impact, $1B labor income, $23M annual savings, 90% local sourcing.",who:"Allegheny County Airport Authority",src:"cap-pit-terminal",says:"Modeled figures from the Authority's commissioned study; the Center for American Progress write-up describes the same claims independently.",verdict:"Attributed to the Authority; not independently verified here.",tone:"caution",vlabel:"Authority's claim"},
+  {id:"A14",side:"claim",claim:"How many of the 14,300 construction jobs become permanent — not disclosed.",who:"West Hills Gazette",src:"story-published",says:"The Authority did not disclose the permanent-job conversion at the event.",verdict:"An open gap; a records request is the path.",tone:"gap",vlabel:"Not disclosed"},
+  {id:"A15",side:"context",claim:"The federal money came through the IIJA Airport Terminals Program.",who:"Federal Aviation Administration",src:"faa-iija-terminals",says:"The FAA program ($5B nationally, $1B/yr 2022–2026) is the vehicle for the $129.7M in federal funding; a $10.5M tranche is corroborated by the Deluzio release.",verdict:"Program corroborated via the FAA page.",tone:"ok",vlabel:"Corroborated"},
+  {id:"A16",side:"context",claim:"811,000 square feet, 12 security lanes, replacing a 33-year-old terminal.",who:"West Hills Gazette",src:"story-published",says:"Physical specifications per the story; the baggage conveyor shrinks from 8 miles to 3.",verdict:"Attributed to the story.",tone:"ok",vlabel:"Attributed"}
+];
+const SIDE={cost:"cost",capacity:"cap",financing:"fin",claim:"clm",context:"ctx"};
+const SLAB={cost:"Cost",capacity:"Capacity",financing:"Financing",claim:"Claim",context:"Context"};
+const list=document.getElementById('list'), empty=document.getElementById('empty'),
+      qEl=document.getElementById('q'), countEl=document.getElementById('count');
+let filter="all", query="";
+
+function render(){
+  list.innerHTML="";
+  const q=query.trim().toLowerCase();
+  let n=0;
+  CLAIMS.forEach(c=>{
+    if(filter!=="all" && c.side!==filter) return;
+    const hay=(c.claim+" "+c.who+" "+c.says+" "+c.verdict+" "+SRC[c.src].t).toLowerCase();
+    if(q && !hay.includes(q)) return;
+    n++;
+    const s=SRC[c.src];
+    const el=document.createElement('div');
+    el.className="card"+(c.spine?" spine":"");
+    el.innerHTML=`
+      <div class="head" role="button" tabindex="0" aria-expanded="false">
+        <span class="side ${SIDE[c.side]}">${SLAB[c.side]}</span>
+        <div><div class="claim">${c.claim}</div><div class="who">${c.who}</div></div>
+        <div style="text-align:right"><div class="verdict v-${c.tone}">${c.vlabel}</div></div>
+        <span class="chev">▸</span>
+      </div>
+      <div class="body">
+        <div class="label">What the source says</div>
+        <div class="says">${c.says}</div>
+        <div class="verd"><b>Verdict:</b> ${c.verdict}</div>
+        <div class="srclinks">
+          <a href="${s.u}" target="_blank" rel="noopener">Source: ${s.t} ↗</a>
+          <a class="arch" href="${s.p}" target="_blank" rel="noopener">Archived copy (hashed)</a>
+        </div>
+      </div>`;
+    const head=el.querySelector('.head');
+    const toggle=()=>{el.classList.toggle('open');head.setAttribute('aria-expanded',el.classList.contains('open'))};
+    head.addEventListener('click',toggle);
+    head.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+    list.appendChild(el);
+  });
+  empty.style.display=n?"none":"block";
+  countEl.textContent=n+" of "+CLAIMS.length;
+}
+document.querySelectorAll('#chips .chip').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    filter=ch.dataset.side;
+    document.querySelectorAll('#chips .chip').forEach(x=>x.setAttribute('aria-pressed', x===ch));
+    render();
+  });
+});
+qEl.addEventListener('input',()=>{query=qEl.value;render()});
+let expanded=false;
+document.getElementById('expandAll').addEventListener('click',(e)=>{
+  expanded=!expanded;
+  document.querySelectorAll('.card').forEach(c=>{c.classList.toggle('open',expanded);
+    c.querySelector('.head').setAttribute('aria-expanded',expanded)});
+  e.target.textContent=expanded?"Collapse all":"Expand all";
+});
+document.getElementById('cAll').textContent="("+CLAIMS.length+")";
+render();
+</script>
+</body>
+</html>
