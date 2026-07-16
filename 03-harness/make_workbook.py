@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-make_workbook.py -- build the OTB-house-style .xlsx from the committed CSVs.
+make_workbook.py -- build the multi-tab .xlsx from the committed CSVs.
 
     python 03-harness/make_workbook.py
 
